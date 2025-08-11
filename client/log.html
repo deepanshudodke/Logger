@@ -1,0 +1,31 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Live Logs</title>
+</head>
+<body>
+    <h1>Live Logs</h1>
+    <ol id="logs"></ol>
+    <script>
+        const eventSource = new EventSource('http://localhost:8000/stream-logs');
+        
+        // Listen for messages from the server
+        const logDiv = document.getElementById("logs");
+        eventSource.onmessage = function(event) {
+            const logs = JSON.parse(event.data);
+            logs.forEach(element => {
+                const li = document.createElement("li");
+                li.textContent = element;
+                logDiv.appendChild(li)
+            });
+            console.log( logs)
+        };
+
+        // Log connection error
+        eventSource.onerror = function(event) {
+            console.log('Error occurred:', event);
+        };
+    </script>
+</body>
+</html>
